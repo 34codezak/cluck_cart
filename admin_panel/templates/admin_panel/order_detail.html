@@ -1,0 +1,31 @@
+{% extends "admin_panel/base.html" %}
+{% block content %}
+<a href="{% url 'staff_dashboard' %}">← Back to dashboard</a>
+<h2 class="mt-3">Order #{{ order.id }}</h2>
+<p><strong>Customer:</strong> {{ order.user.username }} ({{ order.user.email }})<br>
+   <strong>Placed:</strong> {{ order.created_at|date:"M d, Y H:i" }}<br>
+   <strong>Total:</strong> ${{ order.total }}</p>
+
+<h5>Items</h5>
+<ul class="list-group mb-3">
+  {% for item in order.items.all %}
+    <li class="list-group-item d-flex justify-content-between">
+      {{ item.quantity }}× {{ item.product.name }}
+      <span>${{ item.subtotal }}</span>
+    </li>
+  {% endfor %}
+</ul>
+
+<div class="card p-3">
+  <h5>Update Status</h5>
+  <form method="post" class="d-flex gap-2">
+    {% csrf_token %}
+    <select name="status" class="form-select" style="max-width:200px;">
+      {% for code, label in order.STATUS %}
+        <option value="{{ code }}" {% if order.status == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">Update</button>
+  </form>
+</div>
+{% endblock %}

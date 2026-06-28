@@ -1,0 +1,20 @@
+{% extends "orders/base.html" %}
+{% block content %}
+<h2 class="mb-4">📦 My Orders</h2>
+{% for o in orders %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5>Order #{{ o.id }} — <span class="badge bg-warning text-dark">{{ o.get_status_display }}</span></h5>
+      <small class="text-muted">{{ o.created_at|date:"M d, Y H:i" }}</small>
+      <ul class="mt-2">
+        {% for item in o.items.all %}
+          <li>{{ item.quantity }}× {{ item.product.name }} — ${{ item.subtotal }}</li>
+        {% endfor %}
+      </ul>
+      <strong>Total: ${{ o.total }}</strong>
+    </div>
+  </div>
+{% empty %}
+  <p>No orders yet.</p>
+{% endfor %}
+{% endblock %}
